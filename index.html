@@ -4,25 +4,27 @@
 .flash{background:gold;color:#000;font-weight:bold;padding:12px;overflow:hidden;white-space:nowrap;font-size:22px}
 .flash span{display:inline-block;animation:m 14s linear infinite}@keyframes m{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .wrap{max-width:760px;margin:auto;padding:10px}
-.logo{width:190px;height:190px;border-radius:50%;border:4px solid gold;margin:30px auto 10px;display:flex;align-items:center;justify-content:center;font-size:90px;background:#111;box-shadow:0 0 55px gold}
+.logo{width:210px;height:210px;border-radius:50%;border:4px solid gold;margin:30px auto 10px;object-fit:cover;box-shadow:0 0 55px gold}
 h1{color:gold;font-size:52px;margin:8px}
-.square{width:100%;aspect-ratio:1;margin:25px auto;border:3px solid gold;border-radius:12px;background:radial-gradient(circle,#ffe27a55,#1b2a52 45%,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px;color:gold}
-.square b{font-size:42px}.square small{font-size:22px;color:#fff}
+.square{width:100%;aspect-ratio:1;object-fit:cover;margin:25px auto;border:3px solid gold;border-radius:12px}
 .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}
 .btns a{background:#101a33;color:#fff;border:2px solid gold;border-radius:12px;padding:28px 5px;text-decoration:none;font-weight:bold;font-size:23px}
-.card{margin:20px auto;background:#0e1730;border:1px solid #456;border-radius:12px;padding:25px}
+.card{margin:20px auto;background:#0e1730;border:1px solid #456;border-radius:12px;padding:25px;overflow:hidden}
 #clock{width:300px;height:300px;margin:auto;background:#0a1f44;border:4px solid gold;border-radius:12px;position:relative}
 .n{position:absolute;font-weight:bold;font-size:24px}.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom;background:#fff;border-radius:5px}
 #h{width:8px;height:75px}#mi{width:5px;height:110px}#s{width:3px;height:130px;background:red}
+.weather{background:url(weather.png) center/cover;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 2px 8px #000}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:2px solid gold}
 input,textarea{width:100%;padding:16px;margin:8px 0;border-radius:12px;border:0;font-size:20px}button{padding:15px 40px;border-radius:12px;border:0;background:gold;font-weight:bold;font-size:20px}
 </style></head><body>
 <div class="flash"><span>🏮 أهلاً بكم في سراج السبطين 🏮 إخراج وتأليف حسين عليان 🏮</span></div>
 <div class="wrap">
-<div class="logo">🏮</div><h1>سراج السبطين</h1><p>إخراج وتأليف حسين عليان</p>
-<div class="square">🏮<b>سراج السبطين</b><small>نورٌ يهدي القلوب</small></div>
+<img class="logo" src="logo.png"><h1>سراج السبطين</h1><p>إخراج وتأليف حسين عليان</p>
+<img class="square" src="muharram.jpg">
 <div class="btns"><a href="#">📖<br>الكتاب</a><a href="#">📚<br>الفصول</a><a href="#">✍️<br>المؤلف</a><a href="#">🎧<br>صوتيات</a><a href="#">🖼️<br>صور</a><a href="https://wa.me/96171669853">💬<br>واتساب</a></div>
 <div class="card"><div id="clock"></div><h3 id="date"></h3><p id="hijri"></p></div>
-<div class="card">☁️ <b>طقس بيروت</b><p id="weather">جاري التحميل...</p></div>
+<div class="card weather"><h3>☁️ طقس بيروت</h3><p id="w">جاري التحميل...</p></div>
+<div class="gal"><img src="tree.jpg"><img src="flag.jpg"></div>
 <div class="card"><h3>📝 سجل الزوار</h3><input id="name" placeholder="اسمك"><textarea id="msg" placeholder="اكتب كلمة"></textarea><button onclick="save()">إرسال</button><div id="list"></div></div>
 <p>سراج السبطين © 2026</p></div>
 <script>
@@ -32,6 +34,6 @@ for(let i=1;i<=12;i++){let a=i*Math.PI/6,d=document.createElement('div');d.class
 setInterval(()=>{let t=new Date();h.style.transform=`rotate(${t.getHours()*30+t.getMinutes()/2}deg)`;mi.style.transform=`rotate(${t.getMinutes()*6}deg)`;s.style.transform=`rotate(${t.getSeconds()*6}deg)`;
 date.textContent=t.toLocaleDateString('ar-LB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 hijri.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(t)},1000);
-fetch('https://api.open-meteo.com/v1/forecast?latitude=33.89&longitude=35.5&current=temperature_2m').then(r=>r.json()).then(d=>weather.textContent=d.current.temperature_2m+'°C');
+fetch('https://api.open-meteo.com/v1/forecast?latitude=33.89&longitude=35.5&current=temperature_2m').then(r=>r.json()).then(d=>w.textContent=d.current.temperature_2m+'°C');
 function save(){list.innerHTML+='<p><b>'+name.value+':</b> '+msg.value+'</p>';name.value=msg.value=''}
 </script></body></html>
