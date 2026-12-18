@@ -1,29 +1,33 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سراج السبطين</title>
 <style>
-body{margin:0;font-family:Tahoma;background:#070b18;color:#fff;text-align:center}
-.flash{background:gold;color:#000;font-weight:bold;padding:8px;overflow:hidden;white-space:nowrap}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma;background:#070b18;color:#fff;text-align:center;font-size:20px}
+.flash{background:gold;color:#000;font-weight:bold;padding:12px;overflow:hidden;white-space:nowrap;font-size:22px}
 .flash span{display:inline-block;animation:m 14s linear infinite}@keyframes m{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.logo{width:150px;height:150px;border-radius:50%;border:3px solid gold;margin:25px auto 10px;display:flex;align-items:center;justify-content:center;font-size:70px;background:#111;box-shadow:0 0 40px gold}
-h1{color:gold;margin:5px}.square{width:min(92vw,420px);aspect-ratio:1;margin:20px auto;border:2px solid gold;border-radius:12px;background:linear-gradient(#1b2a52,#000);display:flex;align-items:center;justify-content:center;font-size:28px;color:gold}
-.btns{display:grid;grid-template-columns:repeat(3,105px);gap:10px;justify-content:center;margin:20px}
-.btns a{background:#101a33;color:#fff;border:1px solid gold;border-radius:12px;padding:18px 5px;text-decoration:none;font-weight:bold}
-.card{width:min(92vw,420px);margin:15px auto;background:#0e1730;border:1px solid #355;border-radius:12px;padding:18px;box-sizing:border-box}
-#clock{width:220px;height:220px;margin:auto;background:#0a1f44;border:3px solid gold;border-radius:12px;position:relative}
-.n{position:absolute;font-weight:bold;color:#fff}.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom;background:#fff;border-radius:5px}
-#h{width:6px;height:55px}#mi{width:4px;height:80px}#s{width:2px;height:95px;background:red}
-input,textarea{width:90%;padding:12px;margin:6px;border-radius:12px;border:0}button{padding:12px 25px;border-radius:12px;border:0;background:gold;font-weight:bold}
+.wrap{max-width:760px;margin:auto;padding:10px}
+.logo{width:190px;height:190px;border-radius:50%;border:4px solid gold;margin:30px auto 10px;display:flex;align-items:center;justify-content:center;font-size:90px;background:#111;box-shadow:0 0 55px gold}
+h1{color:gold;font-size:52px;margin:8px}
+.square{width:100%;aspect-ratio:1;margin:25px auto;border:3px solid gold;border-radius:12px;background:radial-gradient(circle,#ffe27a55,#1b2a52 45%,#000);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:90px;color:gold}
+.square b{font-size:42px}.square small{font-size:22px;color:#fff}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}
+.btns a{background:#101a33;color:#fff;border:2px solid gold;border-radius:12px;padding:28px 5px;text-decoration:none;font-weight:bold;font-size:23px}
+.card{margin:20px auto;background:#0e1730;border:1px solid #456;border-radius:12px;padding:25px}
+#clock{width:300px;height:300px;margin:auto;background:#0a1f44;border:4px solid gold;border-radius:12px;position:relative}
+.n{position:absolute;font-weight:bold;font-size:24px}.hand{position:absolute;left:50%;bottom:50%;transform-origin:bottom;background:#fff;border-radius:5px}
+#h{width:8px;height:75px}#mi{width:5px;height:110px}#s{width:3px;height:130px;background:red}
+input,textarea{width:100%;padding:16px;margin:8px 0;border-radius:12px;border:0;font-size:20px}button{padding:15px 40px;border-radius:12px;border:0;background:gold;font-weight:bold;font-size:20px}
 </style></head><body>
 <div class="flash"><span>🏮 أهلاً بكم في سراج السبطين 🏮 إخراج وتأليف حسين عليان 🏮</span></div>
+<div class="wrap">
 <div class="logo">🏮</div><h1>سراج السبطين</h1><p>إخراج وتأليف حسين عليان</p>
-<div class="square">سراج السبطين</div>
-<div class="btns"><a href="#">📖 الكتاب</a><a href="#">📚 الفصول</a><a href="#">✍️ المؤلف</a><a href="#">🎧 صوتيات</a><a href="#">🖼️ صور</a><a href="https://wa.me/96171669853">💬 واتساب</a></div>
+<div class="square">🏮<b>سراج السبطين</b><small>نورٌ يهدي القلوب</small></div>
+<div class="btns"><a href="#">📖<br>الكتاب</a><a href="#">📚<br>الفصول</a><a href="#">✍️<br>المؤلف</a><a href="#">🎧<br>صوتيات</a><a href="#">🖼️<br>صور</a><a href="https://wa.me/96171669853">💬<br>واتساب</a></div>
 <div class="card"><div id="clock"></div><h3 id="date"></h3><p id="hijri"></p></div>
 <div class="card">☁️ <b>طقس بيروت</b><p id="weather">جاري التحميل...</p></div>
-<div class="card"><h3>📝 سجل الزوار</h3><input id="name" placeholder="اسمك"><textarea id="msg" placeholder="اكتب كلمة"></textarea><br><button onclick="save()">إرسال</button><div id="list"></div></div>
-<p>سراج السبطين © 2026</p>
+<div class="card"><h3>📝 سجل الزوار</h3><input id="name" placeholder="اسمك"><textarea id="msg" placeholder="اكتب كلمة"></textarea><button onclick="save()">إرسال</button><div id="list"></div></div>
+<p>سراج السبطين © 2026</p></div>
 <script>
 let c=document.getElementById('clock');
-for(let i=1;i<=12;i++){let a=i*Math.PI/6,d=document.createElement('div');d.className='n';d.textContent=i;d.style.left=(105+88*Math.sin(a))+'px';d.style.top=(98-88*Math.cos(a))+'px';c.appendChild(d)}
+for(let i=1;i<=12;i++){let a=i*Math.PI/6,d=document.createElement('div');d.className='n';d.textContent=i;d.style.left=(140+118*Math.sin(a))+'px';d.style.top=(132-118*Math.cos(a))+'px';c.appendChild(d)}
 ['h','mi','s'].forEach(id=>{let d=document.createElement('div');d.className='hand';d.id=id;c.appendChild(d)});
 setInterval(()=>{let t=new Date();h.style.transform=`rotate(${t.getHours()*30+t.getMinutes()/2}deg)`;mi.style.transform=`rotate(${t.getMinutes()*6}deg)`;s.style.transform=`rotate(${t.getSeconds()*6}deg)`;
 date.textContent=t.toLocaleDateString('ar-LB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
