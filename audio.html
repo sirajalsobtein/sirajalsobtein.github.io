@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سراج المعارف</title>
+<style>
+body{font-family:Arial,sans-serif;text-align:center;background:#0b1e3a;color:#fff;padding:16px;font-size:16px;margin:0;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column}
+.flash{overflow:hidden;background:#c9a227;color:#000;border-radius:12px;padding:8px 0;font-size:15px;white-space:nowrap}
+.flash span{display:inline-block;padding-right:100%;animation:move 25s linear infinite}
+@keyframes move{0%{transform:translateX(0)}100%{transform:translateX(100%)}}
+button{display:block;width:90%;max-width:320px;margin:12px auto;padding:14px;font-size:16px;border:0;border-radius:12px;background:#c9a227;color:#000;cursor:pointer}
+.designer{margin-top:auto;text-align:center;color:#ffd700;font-size:12px;padding:10px 0}
+</style>
+</head>
+<body>
+<div class="flash"><span>🌹 أهلاً وسهلاً بكم في سراج المعارف 🌹 نورٌ يهدي القلوب إلى الحق 🌹</span></div>
+<p>سراج المعارف</p>
+<audio id="player"></audio>
+<button onclick="playSound('https://www.sibtayn.com/sound/dua/komeil/dua-komeil-mirdamad.mp3')">دعاء كميل 🔊</button>
+<button onclick="playSound('https://file.iporse.ir/files/audios/ziarat_ashoora_fani.mp3')">زيارة عاشوراء 🔊</button>
+<button onclick="playSound('https://server8.mp3quran.net/afs/036.mp3')">سورة يس 🔊</button>
+<div class="designer">المصمم والمنفذ: حسين عليان</div>
+<script>
+let current="";
+function playSound(file){let p=document.getElementById('player');if(current===file&&!p.paused){p.pause();return;}current=file;p.src=file;p.play();}
+</script>
+</body>
+</html>
